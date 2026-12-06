@@ -3,790 +3,564 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MEIKEI OPEN 2027｜クラブ限定 抽選クーポン</title>
+  <title>MEIKEI OPEN 2027｜近隣クラブ限定 抽選クーポン</title>
+
+  <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            court: {
+              dark: '#0b3d2c',
+              mid: '#12543e',
+              soft: '#eaf3ef',
+            },
+            action: {
+              DEFAULT: '#e65c00',
+              hover: '#cc5200',
+            },
+            surface: '#f4f6f5',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans JP"', '"Inter"', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- QR Code Generator Library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <style>
-    :root {
-      --green-dark: #0f2a24;
-      --green-main: #15614c;
-      --green-soft: #eef5f3;
-      --amber: #d97706;
-      --amber-light: #fef3c7;
-      --amber-bright: #f59e0b;
-      --danger: #dc2626;
-      --text-main: #111827;
-      --text-sub: #4b5563;
-      --border: #e5e7eb;
-      --bg: #f3f4f6;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(180deg, var(--green-dark) 0%, #163b32 220px, var(--bg) 220px, var(--bg) 100%);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px 16px 40px;
-    }
-
-    .app-wrapper {
-      width: 100%;
-      max-width: 440px;
-    }
-
-    /* ヘッダー */
-    .header {
-      text-align: center;
-      color: #ffffff;
-      margin-bottom: 18px;
-    }
-    .header-eyebrow {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--amber-bright);
-      margin-bottom: 4px;
-    }
-    .header-title {
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      line-height: 1.3;
-    }
-    .header-date {
-      font-size: 13px;
-      color: #d1d5db;
-      margin-top: 4px;
-    }
-
-    /* クーポンカード本体 */
-    .ticket-card {
-      background: #ffffff;
-      border-radius: 18px;
-      box-shadow: 0 12px 30px rgba(15, 42, 36, 0.14);
-      overflow: hidden;
-      position: relative;
-      transition: filter 0.3s ease;
-    }
-
-    .club-banner {
-      background: var(--green-main);
-      color: #ffffff;
-      padding: 14px 20px;
-      text-align: center;
-    }
-    .club-banner-label {
-      font-size: 11px;
-      font-weight: 700;
-      opacity: 0.88;
-      letter-spacing: 0.06em;
-      margin-bottom: 2px;
-    }
-    .club-banner-name {
-      font-size: 18px;
-      font-weight: 900;
-      line-height: 1.35;
-    }
-
-    .ticket-body {
-      padding: 22px 20px 20px;
-      text-align: center;
-      position: relative;
-    }
-
-    .benefit-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--amber-light);
-      color: #92400e;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .benefit-title {
-      font-size: 24px;
-      font-weight: 900;
-      color: var(--text-main);
-      line-height: 1.3;
-      margin-bottom: 8px;
-    }
-    .benefit-title span {
-      color: var(--green-main);
-    }
-
-    .benefit-sub {
-      font-size: 13px;
-      color: var(--text-sub);
-      line-height: 1.5;
-      margin-bottom: 18px;
-    }
-
-    /* スクショ防止用リアルタイム時計 */
-    .live-clock-box {
-      background: var(--green-soft);
-      border: 1px solid #cce3dc;
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .live-indicator {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--green-main);
-    }
-    .live-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #10b981;
-      animation: pulse 1.2s infinite;
-    }
-    @keyframes pulse {
-      0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
-      70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-      100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
-    .live-time {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--green-dark);
-      letter-spacing: 0.04em;
-    }
-
-    /* ミシン目区切り */
-    .ticket-divider {
-      border-top: 2px dashed #d1d5db;
-      margin: 0 18px;
-      position: relative;
-    }
-    .ticket-divider::before,
-    .ticket-divider::after {
-      content: '';
-      position: absolute;
-      top: -11px;
-      width: 20px;
-      height: 20px;
-      background: var(--bg);
-      border-radius: 50%;
-    }
-    .ticket-divider::before { left: -28px; }
-    .ticket-divider::after { right: -28px; }
-
-    /* アクションエリア */
-    .action-area {
-      padding: 20px;
-      text-align: center;
-    }
-
-    .staff-warning {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #92400e;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.5;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-align: left;
-    }
-
-    .btn-redeem {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 18px 16px;
-      background: linear-gradient(135deg, var(--amber) 0%, #ea580c 100%);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 17px;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.32);
-      transition: transform 0.12s ease, opacity 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-    }
-    .btn-redeem:active {
-      transform: scale(0.98);
-    }
-    .btn-redeem-sub {
-      font-size: 11px;
-      font-weight: 500;
-      opacity: 0.92;
-    }
-
-    /* 使用済み状態 */
-    .used-state {
-      display: none;
-      padding: 16px 14px;
-      background: #f3f4f6;
-      border: 2px solid #9ca3af;
-      border-radius: 14px;
-      text-align: center;
-    }
-    .used-stamp {
-      display: inline-block;
-      border: 3px solid var(--danger);
-      color: var(--danger);
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      padding: 4px 18px;
-      border-radius: 8px;
-      transform: rotate(-4deg);
-      margin-bottom: 12px;
-    }
-    .used-meta {
-      font-size: 13px;
-      color: var(--text-sub);
-      line-height: 1.7;
-    }
-    .used-meta strong {
-      color: var(--text-main);
-    }
-
-    .ticket-card.is-used .club-banner {
-      background: #4b5563;
-    }
-    .ticket-card.is-used .live-clock-box,
-    .ticket-card.is-used .active-controls {
-      display: none;
-    }
-    .ticket-card.is-used .used-state {
-      display: block;
-    }
-
-    /* 利用条件カード */
-    .rules-card {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 18px;
-      margin-top: 16px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-    }
-    .rules-title {
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--green-dark);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .rules-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .rules-list li {
-      font-size: 13px;
-      color: var(--text-sub);
-      line-height: 1.5;
-      padding-left: 16px;
-      position: relative;
-    }
-    .rules-list li::before {
-      content: '•';
-      color: var(--green-main);
-      font-weight: 900;
-      position: absolute;
-      left: 2px;
-    }
-
-    /* フッター（運営メニュー入口） */
-    .footer {
-      margin-top: 24px;
-      text-align: center;
-      font-size: 12px;
-      color: #6b7280;
-    }
-    .btn-admin-link {
-      margin-top: 10px;
-      background: none;
-      border: 1px solid #d1d5db;
-      color: #6b7280;
-      font-family: inherit;
-      font-size: 12px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    /* モーダル共通 */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.68);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-      overflow-y: auto;
-    }
-    .modal-overlay.open {
-      display: flex;
-    }
-    .modal-box {
-      background: #ffffff;
-      width: 100%;
-      max-width: 420px;
-      border-radius: 18px;
-      padding: 22px 20px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-    .modal-title {
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--text-main);
-    }
-    .btn-close {
-      background: #f3f4f6;
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 16px;
-      color: #4b5563;
-      cursor: pointer;
-    }
-
-    /* スタッフ確認フォーム */
-    .confirm-info {
-      background: var(--green-soft);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      font-size: 13px;
-      color: var(--green-dark);
-      line-height: 1.6;
-    }
-    .field-label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 8px;
-    }
-    .size-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .size-btn {
-      border: 2px solid var(--border);
-      background: #ffffff;
-      border-radius: 10px;
-      padding: 10px 4px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-main);
-      cursor: pointer;
-    }
-    .size-btn.selected {
-      border-color: var(--green-main);
-      background: var(--green-soft);
-      color: var(--green-main);
-    }
-
-    .check-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 18px;
-      cursor: pointer;
-    }
-    .check-row input {
-      width: 20px;
-      height: 20px;
-      margin-top: 2px;
-      accent-color: var(--danger);
-      flex-shrink: 0;
-    }
-    .check-row span {
-      font-size: 13px;
-      font-weight: 700;
-      color: #991b1b;
-      line-height: 1.45;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-    }
-    .btn-secondary {
-      flex: 1;
-      padding: 13px;
-      border-radius: 10px;
-      border: 1px solid #d1d5db;
-      background: #ffffff;
-      color: var(--text-sub);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-danger-confirm {
-      flex: 1.6;
-      padding: 13px;
-      border-radius: 10px;
-      border: none;
-      background: var(--danger);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .btn-danger-confirm:disabled {
-      background: #fca5a5;
-      cursor: not-allowed;
-    }
-
-    /* 運営管理パネル */
-    .admin-section {
-      margin-bottom: 20px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    .admin-section:last-child {
-      border-bottom: none;
-      margin-bottom: 0;
-      padding-bottom: 0;
-    }
-    .admin-heading {
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--green-main);
-      margin-bottom: 10px;
-    }
-    .club-url-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 300px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-    .club-url-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      background: #f9fafb;
-    }
-    .club-url-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 4px;
-    }
-    .club-url-text {
-      font-family: monospace;
-      font-size: 11px;
-      color: #4b5563;
-      word-break: break-all;
-      margin-bottom: 8px;
-    }
-    .club-url-btns {
-      display: flex;
-      gap: 8px;
-    }
-    .btn-mini {
-      border: none;
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-copy {
-      background: var(--green-main);
-      color: #ffffff;
-    }
-    .btn-qr {
-      background: #e5e7eb;
-      color: var(--text-main);
-    }
-    .qr-preview-box {
-      display: none;
-      margin-top: 12px;
-      padding: 14px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      text-align: center;
-    }
-    .qr-preview-box.visible {
-      display: block;
-    }
-    #qrCanvasWrap {
-      display: inline-block;
-      padding: 10px;
-      background: #ffffff;
-      margin: 8px 0;
-    }
-    .code-snippet {
-      background: #1f2937;
-      color: #f3f4f6;
-      font-family: monospace;
-      font-size: 11px;
-      padding: 10px;
-      border-radius: 8px;
-      overflow-x: auto;
-      white-space: pre;
-      margin-top: 8px;
-      line-height: 1.45;
-    }
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #111827;
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 999px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-      z-index: 200;
-      white-space: nowrap;
-    }
-    .toast.show {
-      opacity: 1;
-    }
-  </style>
 </head>
-<body>
-  <div class="app-wrapper">
-    <header class="header">
-      <div class="header-eyebrow">MEIKEI OPEN 2027</div>
-      <h1 class="header-title">近隣クラブ限定 抽選クーポン</h1>
-      <p class="header-date">2027年3月27日（土）・28日（日）筑波大学会場</p>
-    </header>
+<body class="bg-surface text-gray-900 font-sans antialiased min-h-screen flex flex-col items-center selection:bg-court-soft">
 
-    <main class="ticket-card" id="ticketCard">
-      <div class="club-banner">
-        <div class="club-banner-label">連携クラブ特別ご招待</div>
-        <div class="club-banner-name" id="clubNameDisplay">読み込み中...</div>
+  <!-- 上部ダークグリーン背景バンド -->
+  <div class="w-full bg-court-dark text-white pb-24 pt-5 px-4 shadow-md">
+    <div class="max-w-md mx-auto text-center">
+      <!-- テストモード稼働中バナー（通常時は非表示） -->
+      <div id="testModeBanner" class="hidden mb-3 inline-flex items-center gap-2 bg-amber-400 text-gray-950 text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow">
+        <i class="fa-solid fa-flask"></i>
+        <span>テストモード稼働中（開催日ロック解除）</span>
       </div>
 
-      <div class="ticket-body">
-        <div class="benefit-tag">
-          <i class="fa-solid fa-users"></i> 3人以上でのご来場限定
+      <p class="text-xs font-extrabold tracking-widest text-amber-400 uppercase mb-1">
+        MEIKEI OPEN 2027
+      </p>
+      <h1 class="text-2xl font-black tracking-wide leading-tight">
+        近隣クラブ限定 抽選クーポン
+      </h1>
+      <p class="text-xs text-emerald-100/90 mt-1.5 font-medium">
+        2027年3月27日（土）・28日（日）｜筑波大学会場
+      </p>
+    </div>
+  </div>
+
+  <!-- メインコンテンツ領域 -->
+  <main class="w-full max-w-md px-4 -mt-20 pb-10 space-y-4">
+
+    <!-- ==================== メインクーポンカード ==================== -->
+    <section id="ticketCard" class="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden transition-all">
+
+      <!-- クラブ名ヘッダーバナー -->
+      <div id="clubBanner" class="bg-court-mid text-white px-5 py-3.5 text-center transition-colors">
+        <p class="text-[11px] font-bold tracking-wider text-emerald-100/90 mb-0.5">
+          連携クラブ特別ご招待
+        </p>
+        <p id="clubNameDisplay" class="text-lg font-black leading-snug">
+          読み込み中...
+        </p>
+      </div>
+
+      <!-- クーポン特典内容＆リアルタイム時計 -->
+      <div class="px-5 pt-5 pb-4 text-center">
+        <div class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 text-xs font-extrabold px-3.5 py-1 rounded-full mb-3">
+          <i class="fa-solid fa-users"></i>
+          <span>3人以上でのご来場限定</span>
         </div>
-        <h2 class="benefit-title">
-          ハズレなし抽選会 <span>1回無料</span>
+
+        <h2 class="text-2xl sm:text-[26px] font-black text-gray-900 leading-tight mb-2">
+          ハズレなし抽選会 <span class="text-court-dark">1回無料</span>
         </h2>
-        <p class="benefit-sub">
+
+        <p class="text-xs font-bold text-court-mid bg-court-soft rounded-lg py-1.5 px-3 inline-block mb-3">
+          ※3人以上の1グループにつき1回（両日ご来場で最大2回）
+        </p>
+
+        <p class="text-xs text-gray-600 leading-relaxed mb-4">
           受付テントにてグループ全員お揃いの上、<br />
           この画面をスタッフへご提示ください。
         </p>
 
-        <!-- スクリーンショット不正防止用のリアルタイム時計 -->
-        <div class="live-clock-box">
-          <div class="live-indicator">
-            <span class="live-dot"></span>
+        <!-- スクショ不正防止用 リアルタイム時計 -->
+        <div id="liveClockBox" class="bg-court-soft border border-emerald-200 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+          <div class="flex items-center gap-2 text-xs font-bold text-court-dark">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-600"></span>
+            </span>
             <span>有効な画面（現在時刻）</span>
           </div>
-          <div class="live-time" id="liveClock">--:--:--</div>
-        </div>
-      </div>
-
-      <div class="ticket-divider"></div>
-
-      <div class="action-area">
-        <!-- 未使用時の操作エリア -->
-        <div class="active-controls">
-          <div class="staff-warning">
-            <i class="fa-solid fa-triangle-exclamation" style="font-size: 16px;"></i>
-            <span>ご自身では押さないでください。受付時にスタッフが操作して使用済みにします。</span>
+          <div id="liveClock" class="font-mono text-sm sm:text-base font-extrabold text-court-dark tracking-tight">
+            ----/--/-- --:--:--
           </div>
-          <button type="button" class="btn-redeem" id="openConfirmBtn">
-            <span><i class="fa-solid fa-ticket"></i> 抽選を使用済みにする</span>
-            <span class="btn-redeem-sub">※必ず会場スタッフの前で操作してください</span>
-          </button>
-        </div>
-
-        <!-- 使用済み時のロック画面 -->
-        <div class="used-state" id="usedStateBox">
-          <div class="used-stamp">使用済み</div>
-          <div class="used-meta" id="usedMetaText"></div>
         </div>
       </div>
-    </main>
 
-    <section class="rules-card">
-      <h3 class="rules-title">
-        <i class="fa-solid fa-circle-info" style="color: var(--green-main);"></i> ご利用案内・注意事項
+      <!-- チケット風のミシン目区切り -->
+      <div class="relative flex items-center px-5">
+        <div class="w-5 h-5 rounded-full bg-surface -ml-7 border-r border-gray-200 shrink-0"></div>
+        <div class="w-full border-t-2 border-dashed border-gray-200 mx-1"></div>
+        <div class="w-5 h-5 rounded-full bg-surface -mr-7 border-l border-gray-200 shrink-0"></div>
+      </div>
+
+      <!-- ステータス別アクションエリア（①開催日外ロック / ②スライド消込 / ③使用済み） -->
+      <div class="p-5">
+
+        <!-- ① 開催日外ロック状態 -->
+        <div id="dateLockedBox" class="hidden rounded-xl bg-gray-100 border-2 border-gray-300 p-4 text-center">
+          <div class="inline-flex items-center gap-1.5 text-gray-700 font-black text-sm mb-1.5">
+            <i class="fa-solid fa-calendar-xmark text-gray-500"></i>
+            <span>開催当日（3月27日・28日）のみ有効です</span>
+          </div>
+          <p class="text-xs text-gray-600 leading-relaxed">
+            ※当日はこの画面を受付テントでご提示ください。<br />
+            事前のお試し操作はできません。
+          </p>
+        </div>
+
+        <!-- ② 開催当日（またはテストモード）：スライド消込UI -->
+        <div id="sliderControlsBox" class="hidden space-y-3">
+          <div class="bg-amber-50 border border-amber-200 rounded-xl px-3 py-2.5 flex items-start gap-2.5 text-left">
+            <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5 shrink-0"></i>
+            <p class="text-xs font-bold text-amber-900 leading-relaxed">
+              ご自身では操作しないでください。受付時にスタッフが操作して使用済みにします。
+            </p>
+          </div>
+
+          <!-- スライド・トゥ・リディーム（タッチ＆マウス両対応） -->
+          <div
+            id="slideTrack"
+            class="relative w-full h-16 bg-gray-200 rounded-2xl overflow-hidden select-none touch-none shadow-inner border border-gray-300 flex items-center"
+            role="slider"
+            aria-label="スタッフ専用 使用済みスライドバー"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <!-- スライド進行ゲージ -->
+            <div id="slideFill" class="absolute inset-y-0 left-0 bg-action/90 w-0 rounded-2xl pointer-events-none"></div>
+
+            <!-- トラック案内ラベル -->
+            <div id="slideLabel" class="relative z-10 w-full text-center pl-14 pr-3 text-xs sm:text-[13px] font-black text-gray-700 pointer-events-none leading-tight">
+              【スタッフ専用】右へスライドして使用済みにする →
+            </div>
+
+            <!-- ドラッグ可能なつまみ -->
+            <div
+              id="slideThumb"
+              class="absolute left-1.5 top-1.5 bottom-1.5 w-13 px-4 bg-action hover:bg-action-hover text-white rounded-xl shadow-md flex items-center justify-center cursor-grab active:cursor-grabbing z-20"
+            >
+              <i class="fa-solid fa-angles-right text-lg"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- ③ 使用済みロック状態 -->
+        <div id="usedStateBox" class="hidden rounded-xl bg-gray-100 border-2 border-gray-400 p-4 text-center">
+          <div class="inline-block border-[3px] border-red-600 text-red-600 font-black text-xl tracking-widest px-5 py-1 rounded-lg -rotate-3 mb-3 bg-white/80 shadow-sm">
+            使用済み / USED
+          </div>
+
+          <div class="bg-white rounded-xl p-3.5 border border-gray-200 text-left text-xs space-y-1.5 text-gray-700">
+            <div class="flex justify-between gap-2 border-b border-gray-100 pb-1.5">
+              <span class="text-gray-500 font-medium shrink-0">対象クラブ</span>
+              <span id="usedClubName" class="font-bold text-gray-900 text-right">-</span>
+            </div>
+            <div class="flex justify-between gap-2 border-b border-gray-100 pb-1.5">
+              <span class="text-gray-500 font-medium shrink-0">グループ人数</span>
+              <span id="usedGroupSize" class="font-bold text-gray-900 text-right">-</span>
+            </div>
+            <div class="flex justify-between gap-2 border-b border-gray-100 pb-1.5">
+              <span class="text-gray-500 font-medium shrink-0">利用日時</span>
+              <span id="usedTimestamp" class="font-mono font-bold text-gray-900 text-right">-</span>
+            </div>
+            <div class="flex justify-between gap-2 pt-0.5">
+              <span class="text-gray-500 font-medium shrink-0">受付番号</span>
+              <span id="usedReceiptId" class="font-mono font-black text-court-dark text-right">-</span>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-gray-500 mt-3 leading-relaxed">
+            ※誤って操作された場合は受付スタッフへお声がけください
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 両日来場プロモ＆景品プレビュー ==================== -->
+    <section class="bg-white rounded-2xl shadow-sm border border-gray-200/80 overflow-hidden">
+      <div class="bg-gradient-to-r from-amber-500 to-action text-white px-4 py-3 flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-gift text-sm"></i>
+        </div>
+        <p class="text-xs sm:text-[13px] font-black leading-snug">
+          土日両日のご来場で、日曜にもう1回抽選！<br />
+          <span class="text-amber-100 font-bold">（両日限定・特賞あり）</span>
+        </p>
+      </div>
+
+      <div class="p-4 space-y-2.5">
+        <h3 class="text-xs font-black text-court-dark tracking-wide flex items-center gap-1.5">
+          <i class="fa-solid fa-award text-action"></i>
+          <span>景品ラインナップ例</span>
+        </h3>
+
+        <ul class="space-y-2 text-xs text-gray-700 leading-relaxed">
+          <li class="bg-amber-50/70 border border-amber-100 rounded-xl p-2.5">
+            <span class="inline-block bg-action text-white text-[10px] font-black px-2 py-0.5 rounded-md mr-1.5 align-middle">特賞（両日限定）</span>
+            <span class="font-bold text-gray-900">決勝使用球サイン＆コート上撮影 ／ 選べる豪華グルメギフト</span>
+          </li>
+          <li class="bg-gray-50 border border-gray-100 rounded-xl p-2.5">
+            <span class="inline-block bg-court-mid text-white text-[10px] font-black px-2 py-0.5 rounded-md mr-1.5 align-middle">上位賞</span>
+            <span class="font-bold text-gray-800">つくば・茨城の有名店焼き菓子・珈琲ギフト・キッチンカー無料券 など</span>
+          </li>
+          <li class="bg-gray-50 border border-gray-100 rounded-xl p-2.5">
+            <span class="inline-block bg-gray-600 text-white text-[10px] font-black px-2 py-0.5 rounded-md mr-1.5 align-middle">参加賞</span>
+            <span class="font-bold text-gray-800">ドリンク・お菓子（ハズレなし！）</span>
+          </li>
+        </ul>
+
+        <p class="text-[11px] text-gray-500 pt-0.5">
+          ※景品内容は変更になる場合があります。土曜の余り分は日曜へ繰り越し。
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 会場アクセス＆雨天時開催情報 ==================== -->
+    <section class="bg-white rounded-2xl shadow-sm border border-gray-200/80 p-4 space-y-2.5">
+      <div class="grid grid-cols-2 gap-2.5">
+        <a
+          id="venueMapLink"
+          href="https://www.google.com/maps/search/?api=1&query=%E7%AD%91%E6%B3%A2%E5%A4%A7%E5%AD%A6%E4%BD%93%E8%8A%B8%E3%83%86%E3%83%8B%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%88"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex flex-col items-center justify-center text-center gap-1.5 bg-court-soft hover:bg-emerald-100/80 text-court-dark border border-emerald-200 rounded-xl p-3 transition"
+        >
+          <i class="fa-solid fa-location-dot text-lg text-court-mid"></i>
+          <span class="text-xs font-extrabold leading-tight">会場マップを開く<br /><span class="text-[11px] font-bold text-court-mid">（筑波大学）</span></span>
+        </a>
+
+        <a
+          id="instagramLink"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex flex-col items-center justify-center text-center gap-1.5 bg-orange-50 hover:bg-orange-100/80 text-gray-900 border border-orange-200 rounded-xl p-3 transition"
+        >
+          <i class="fa-brands fa-instagram text-lg text-action"></i>
+          <span class="text-xs font-extrabold leading-tight">当日の開催情報<br /><span class="text-[11px] font-bold text-action">（公式Instagram）</span></span>
+        </a>
+      </div>
+
+      <p class="text-[11px] text-center text-gray-500 font-medium">
+        <i class="fa-solid fa-cloud-sun-rain mr-1 text-court-mid"></i>
+        雨天時の開催可否・試合進行は公式SNSをご確認ください
+      </p>
+    </section>
+
+    <!-- ==================== ご利用案内 ==================== -->
+    <section class="bg-white rounded-2xl shadow-sm border border-gray-200/80 p-4">
+      <h3 class="text-xs font-black text-court-dark mb-2 flex items-center gap-1.5">
+        <i class="fa-solid fa-circle-info text-court-mid"></i>
+        <span>ご利用案内・注意事項</span>
       </h3>
-      <ul class="rules-list">
-        <li>クラブ掲示ポスター・公式SNS経由で<strong>3人以上のグループ</strong>でご来場の方が対象です。</li>
-        <li>本クーポンは大会期間中（土日）<strong>お一人様1回限り</strong>有効です。</li>
-        <li>土日両日ご来場の方は、別途「両日来場スタンプ特典」と合わせて<strong>合計2回</strong>抽選できます。</li>
-        <li>画面のスクリーンショットでのご利用は無効となります。</li>
+      <ul class="space-y-1.5 text-xs text-gray-600 leading-relaxed list-disc pl-4">
+        <li>本クーポンは<strong class="text-gray-800">2027年3月27日（土）・28日（日）</strong>の開催当日のみ有効です。</li>
+        <li>3人以上のグループで受付へお越しいただいた場合、1グループにつき1回抽選できます。</li>
+        <li>スクリーンショット・録画画面でのご利用は無効となります。</li>
       </ul>
     </section>
 
-    <footer class="footer">
-      <div>MEIKEI OPEN 2027 実行委員会（三浦・深町チーム）</div>
-      <button type="button" class="btn-admin-link" id="openAdminBtn">
-        <i class="fa-solid fa-gear"></i> 運営スタッフ用（QR作成・テストリセット）
+    <!-- ==================== フッター（運営スタッフ用入口） ==================== -->
+    <footer class="pt-2 pb-4 text-center space-y-2.5">
+      <p class="text-[11px] text-gray-500 font-medium">
+        MEIKEI OPEN 2027 実行委員会
+      </p>
+      <button
+        type="button"
+        id="openAdminBtn"
+        class="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-court-dark bg-white border border-gray-300 rounded-full px-4 py-2 shadow-sm transition"
+      >
+        <i class="fa-solid fa-gear"></i>
+        <span>運営スタッフ用</span>
       </button>
     </footer>
-  </div>
+  </main>
 
-  <!-- スタッフ確認モーダル -->
-  <div class="modal-overlay" id="confirmModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 class="modal-title">スタッフ確認画面</h3>
-        <button type="button" class="btn-close" id="closeConfirmBtn" aria-label="閉じる">×</button>
+  <!-- ==================== モーダル①：スタッフ消込確認 ==================== -->
+  <div id="confirmModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="bg-court-dark text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="text-base font-black flex items-center gap-2">
+          <i class="fa-solid fa-clipboard-check text-amber-400"></i>
+          <span>スタッフ確認画面</span>
+        </h3>
+        <button type="button" id="closeConfirmBtn" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg" aria-label="閉じる">×</button>
       </div>
 
-      <div class="confirm-info">
-        <div><strong>対象クラブ：</strong><span id="modalClubName"></span></div>
-        <div><strong>現在時刻：</strong><span id="modalNowTime"></span></div>
-      </div>
+      <div class="p-5 space-y-4 overflow-y-auto">
+        <div class="bg-court-soft border border-emerald-200 rounded-xl p-3 text-xs space-y-1 text-court-dark">
+          <div class="flex justify-between gap-2">
+            <span class="text-gray-600">対象クラブ</span>
+            <span id="modalClubName" class="font-black text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-gray-600">確認時刻</span>
+            <span id="modalNowTime" class="font-mono font-bold text-right">-</span>
+          </div>
+        </div>
 
-      <label class="field-label">来場グループ人数（計測用）</label>
-      <div class="size-grid" id="sizeGrid">
-        <button type="button" class="size-btn selected" data-size="3">3人</button>
-        <button type="button" class="size-btn" data-size="4">4人</button>
-        <button type="button" class="size-btn" data-size="5">5人</button>
-        <button type="button" class="size-btn" data-size="6+">6人以上</button>
-      </div>
-
-      <label class="check-row">
-        <input type="checkbox" id="staffCheck" />
-        <span>3人以上の来場を確認しました。一度使用済みにすると、この端末では元に戻せません。</span>
-      </label>
-
-      <div class="modal-actions">
-        <button type="button" class="btn-secondary" id="cancelConfirmBtn">キャンセル</button>
-        <button type="button" class="btn-danger-confirm" id="executeRedeemBtn" disabled>
-          使用済みに確定
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 運営管理モーダル（10クラブ別URL＆QR生成・リセット） -->
-  <div class="modal-overlay" id="adminModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 class="modal-title">運営管理パネル</h3>
-        <button type="button" class="btn-close" id="closeAdminBtn" aria-label="閉じる">×</button>
-      </div>
-
-      <div class="admin-section">
-        <div class="admin-heading">1. この端末のテスト用リセット</div>
-        <button type="button" class="btn-secondary" id="resetDeviceBtn" style="width: 100%; border-color: var(--danger); color: var(--danger);">
-          <i class="fa-solid fa-rotate-left"></i> この端末の「使用済み」状態を解除する
-        </button>
-      </div>
-
-      <div class="admin-section">
-        <div class="admin-heading">2. クラブ別URL・QRコード生成（全10クラブ＋SNS）</div>
-        <p style="font-size: 12px; color: var(--text-sub); margin-bottom: 10px; line-height: 1.5;">
-          GitHub Pages公開後にこの画面を開くと、各クラブ専用URLとポスター印刷用QRコードが自動生成されます。
-        </p>
-        <div class="club-url-list" id="clubUrlList"></div>
-
-        <div class="qr-preview-box" id="qrPreviewBox">
-          <div id="qrTargetName" style="font-size: 14px; font-weight: 900; color: var(--green-dark);"></div>
-          <div id="qrCanvasWrap"></div>
-          <div>
-            <button type="button" class="btn-mini btn-copy" id="downloadQrBtn">
-              <i class="fa-solid fa-download"></i> QR画像を保存（PNG）
+        <div>
+          <label class="block text-xs font-black text-gray-800 mb-2">
+            来場グループ人数を選択（計測用）
+          </label>
+          <div class="grid grid-cols-3 gap-2" id="groupSizeButtons">
+            <button type="button" data-size="3人" class="size-opt py-2.5 rounded-xl border-2 border-court-dark bg-court-soft text-court-dark font-black text-sm transition">
+              3人
+            </button>
+            <button type="button" data-size="4人" class="size-opt py-2.5 rounded-xl border-2 border-gray-200 bg-white text-gray-700 font-bold text-sm transition">
+              4人
+            </button>
+            <button type="button" data-size="5人以上" class="size-opt py-2.5 rounded-xl border-2 border-gray-200 bg-white text-gray-700 font-bold text-sm transition">
+              5人以上
             </button>
           </div>
         </div>
-      </div>
 
-      <div class="admin-section">
-        <div class="admin-heading">3. スプレッドシート自動集計（任意・無料）</div>
-        <p style="font-size: 12px; color: var(--text-sub); line-height: 1.5;">
-          Googleスプレッドシートの「Apps Script」に以下のコードを貼り付けてウェブアプリ公開し、本HTML上部の <code>GAS_WEBHOOK_URL</code> にURLを設定すると、クラブ別・日別・人数が自動記録されます。
-        </p>
-        <pre class="code-snippet">function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var data = JSON.parse(e.postData.contents);
-  sheet.appendRow([
-    data.usedAt, data.clubId, data.clubName,
-    data.groupSize, data.ticketNo
-  ]);
-  return ContentService.createTextOutput("OK");
-}</pre>
+        <label class="flex items-start gap-2.5 bg-red-50 border border-red-200 rounded-xl p-3 cursor-pointer">
+          <input type="checkbox" id="staffConfirmCheckbox" class="w-5 h-5 mt-0.5 accent-red-600 shrink-0 rounded" />
+          <span class="text-xs font-bold text-red-900 leading-relaxed">
+            グループ全員の来場を確認しました（確定するとこの端末では使用済みになります）
+          </span>
+        </label>
+
+        <div class="grid grid-cols-5 gap-2.5 pt-1">
+          <button type="button" id="cancelConfirmBtn" class="col-span-2 py-3 rounded-xl border border-gray-300 bg-white text-gray-700 font-bold text-sm hover:bg-gray-50 transition">
+            キャンセル
+          </button>
+          <button type="button" id="executeRedeemBtn" disabled class="col-span-3 py-3 rounded-xl bg-red-600 hover:bg-red-700 disabled:bg-red-300 disabled:cursor-not-allowed text-white font-black text-sm shadow transition">
+            使用済みに確定する
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <!-- ==================== モーダル②：スタッフ認証（パスコード入力） ==================== -->
+  <div id="pinModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50">
+    <div class="bg-white w-full max-w-xs rounded-2xl shadow-2xl overflow-hidden">
+      <div class="bg-court-dark text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="text-sm font-black">運営スタッフ認証</h3>
+        <button type="button" id="closePinBtn" class="w-7 h-7 rounded-full bg-white/15 text-white flex items-center justify-center" aria-label="閉じる">×</button>
+      </div>
+      <form id="pinForm" class="p-5 space-y-3.5">
+        <p class="text-xs text-gray-600 leading-relaxed">
+          スタッフ用パスコードを入力してください。
+        </p>
+        <input
+          type="password"
+          id="pinInput"
+          inputmode="numeric"
+          autocomplete="off"
+          maxlength="8"
+          placeholder="パスコード（4桁）"
+          class="w-full text-center font-mono text-lg tracking-widest border-2 border-gray-300 focus:border-court-dark focus:outline-none rounded-xl py-2.5 px-3"
+        />
+        <p id="pinErrorMsg" class="hidden text-xs font-bold text-red-600 text-center">
+          パスコードが正しくありません
+        </p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-court-dark hover:bg-court-mid text-white font-black text-sm shadow transition">
+          管理パネルを開く
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== モーダル③：運営管理パネル ==================== -->
+  <div id="adminModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-[2px] hidden items-center justify-center p-3 sm:p-4 z-50">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="bg-court-dark text-white px-5 py-3.5 flex items-center justify-between shrink-0">
+        <h3 class="text-base font-black flex items-center gap-2">
+          <i class="fa-solid fa-sliders text-amber-400"></i>
+          <span>運営スタッフ管理パネル</span>
+        </h3>
+        <button type="button" id="closeAdminBtn" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg" aria-label="閉じる">×</button>
+      </div>
+
+      <div class="p-5 space-y-5 overflow-y-auto">
+
+        <!-- 1. テストモード切替（開催日ロック解除） -->
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-black text-amber-950">テストモード（開催日ロックを解除）</p>
+              <p class="text-[11px] text-amber-800 mt-0.5 leading-snug">
+                3/27・28以外でもスライド操作・消込を検証できます
+              </p>
+            </div>
+            <button
+              type="button"
+              id="testModeToggle"
+              role="switch"
+              aria-checked="false"
+              class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-gray-300 transition-colors duration-200 focus:outline-none"
+            >
+              <span id="testModeKnob" class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow ring-0 transition duration-200 translate-x-0"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. この端末の現在の利用ログ＆リセット -->
+        <div class="border border-gray-200 rounded-xl p-3.5 space-y-2.5">
+          <h4 class="text-xs font-black text-court-dark flex items-center gap-1.5">
+            <i class="fa-solid fa-mobile-screen"></i>
+            <span>この端末のクーポン状態・履歴</span>
+          </h4>
+          <div id="adminLocalLog" class="bg-gray-50 rounded-lg p-2.5 text-xs text-gray-700 leading-relaxed font-mono">
+            状態：未使用
+          </div>
+
+          <!-- 誤リセット防止の2段階確認（confirm()不使用） -->
+          <div id="resetInitialWrap">
+            <button
+              type="button"
+              id="askResetBtn"
+              class="w-full py-2.5 rounded-xl border border-red-300 bg-white hover:bg-red-50 text-red-600 font-bold text-xs transition"
+            >
+              <i class="fa-solid fa-rotate-left mr-1"></i> この端末の使用済み状態をリセット
+            </button>
+          </div>
+          <div id="resetConfirmWrap" class="hidden bg-red-50 border border-red-200 rounded-xl p-2.5 space-y-2">
+            <p class="text-xs font-bold text-red-900 text-center">本当に未使用状態に戻しますか？</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="cancelResetBtn" class="py-2 rounded-lg bg-white border border-gray-300 text-gray-700 font-bold text-xs">やめる</button>
+              <button type="button" id="confirmResetBtn" class="py-2 rounded-lg bg-red-600 text-white font-black text-xs">リセット実行</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. クラブ別URL＆ポスター印刷用QRコード生成 -->
+        <div class="border border-gray-200 rounded-xl p-3.5 space-y-3">
+          <div>
+            <h4 class="text-xs font-black text-court-dark flex items-center gap-1.5">
+              <i class="fa-solid fa-qrcode"></i>
+              <span>クラブ別URL・ポスター用QR作成（全10クラブ＋標準）</span>
+            </h4>
+            <p class="text-[11px] text-gray-500 mt-0.5 leading-snug">
+              クラブを選ぶと専用URLと、余白＆クラブ名入りのPNG画像を作成できます。
+            </p>
+          </div>
+
+          <select
+            id="clubSelector"
+            class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-xs font-bold text-gray-900 bg-white focus:border-court-dark focus:outline-none"
+          ></select>
+
+          <div class="bg-gray-50 border border-gray-200 rounded-xl p-2.5 space-y-2">
+            <p id="selectedClubUrl" class="font-mono text-[11px] text-gray-700 break-all select-all"></p>
+            <button
+              type="button"
+              id="copySelectedUrlBtn"
+              class="w-full py-2 rounded-lg bg-court-dark hover:bg-court-mid text-white text-xs font-bold transition"
+            >
+              <i class="fa-regular fa-copy mr-1"></i> このクラブのURLをコピー
+            </button>
+          </div>
+
+          <!-- QRコードプレビュー＆保存ボタン -->
+          <div class="bg-white border border-gray-200 rounded-xl p-4 text-center space-y-2.5">
+            <p id="qrPreviewCaption" class="text-xs font-black text-court-dark"></p>
+            <div id="qrRenderArea" class="inline-flex items-center justify-center p-2 bg-white rounded-lg border border-gray-100 min-h-[180px] min-w-[180px]"></div>
+            <p id="qrFallbackNote" class="hidden text-[11px] text-red-600 font-bold">
+              QR生成ライブラリの読み込みに失敗しました。通信環境をご確認のうえ再読み込みしてください。
+            </p>
+            <button
+              type="button"
+              id="downloadQrPngBtn"
+              class="w-full py-2.5 rounded-xl bg-action hover:bg-action-hover text-white text-xs font-black shadow-sm transition"
+            >
+              <i class="fa-solid fa-download mr-1"></i> QR画像をPNG保存（クラブ名入り）
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Googleスプレッドシート自動集計ガイド（折りたたみ） -->
+        <details class="border border-gray-200 rounded-xl p-3.5 text-xs">
+          <summary class="font-black text-court-dark cursor-pointer select-none">
+            <i class="fa-solid fa-table mr-1"></i> スプレッドシート自動集計（任意・無料）
+          </summary>
+          <p class="text-[11px] text-gray-600 mt-2 leading-relaxed">
+            Googleスプレッドシートの「拡張機能 → Apps Script」に下記を貼り付けてウェブアプリ公開し、本HTML先頭の <code class="bg-gray-100 px-1 rounded">CONFIG.GAS_WEBHOOK_URL</code> にURLを設定すると自動集計されます。
+          </p>
+          <pre class="mt-2 bg-slate-900 text-slate-100 p-2.5 rounded-lg text-[10px] overflow-x-auto leading-relaxed">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var d = JSON.parse(e.postData.contents);
+  sheet.appendRow([d.usedAt, d.clubId, d.clubName, d.groupSize, d.receiptId]);
+  return ContentService.createTextOutput("OK");
+}</pre>
+        </details>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-[60] whitespace-nowrap"></div>
 
   <script>
-    // =========================================================
-    // 【設定エリア】必要に応じてここを編集してください
-    // =========================================================
-    // 1. Google Apps Script（スプレッドシート自動集計）のURL
-    //    空のままでもクーポン機能・使用済みロックは完全に動作します
-    const GAS_WEBHOOK_URL = "";
+    /**
+     * =========================================================================
+     * 【運営設定（CONFIG）】必要に応じてここを編集してください
+     * =========================================================================
+     */
+    const CONFIG = {
+      // 大会開催日（YYYY-MM-DD形式・端末のローカル時刻で判定）
+      ACTIVE_DATES: ["2027-03-27", "2027-03-28"],
 
-    // 2. 運営管理パネルの暗証番号（スタッフ専用）
-    const ADMIN_PIN = "2027";
+      // 運営スタッフ用パスコード
+      ADMIN_PIN: "2027",
 
-    // 3. 連携テニスクラブ一覧（スライドの実名10選＋SNS枠）
+      // 公式Instagram URL（当日の開催状況・雨天案内リンク）
+      // ※実際のMEIKEI OPEN公式InstagramのURLに差し替えてください
+      INSTAGRAM_URL: "https://www.instagram.com/meikeiopen/",
+
+      // 会場マップURL（Google Maps：筑波大学体芸テニスコート）
+      VENUE_MAP_URL: "https://www.google.com/maps/search/?api=1&query=%E7%AD%91%E6%B3%A2%E5%A4%A7%E5%AD%A6%E4%BD%93%E8%8A%B8%E3%83%86%E3%83%8B%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%88",
+
+      // Google Apps Script ウェブアプリURL（任意：空文字のままでも完全動作します）
+      GAS_WEBHOOK_URL: "",
+
+      // localStorageキー
+      STORAGE_KEY_COUPON: "meikei_open_2027_coupon_state_v2",
+      STORAGE_KEY_TEST_MODE: "meikei_open_2027_test_mode_v2",
+    };
+
+    /**
+     * 連携テニスクラブ定義（全10クラブ ＋ デフォルト）
+     * ※末尾に「会員様」は付けないでください（画面表示時に自動で付与されます）
+     */
     const CLUBS = {
+      default:   "公式SNS・近隣クラブ",
       t1:        "T1インドアテニススクール",
       tac:       "TACテニスジム つくば",
       csj:       "CSJつくばテニスガーデン",
@@ -795,36 +569,79 @@
       masgaia:   "マス・ガイアテニスクラブ",
       dunlop:    "ダンロップインドアつくば校",
       abc:       "ABCテニスアカデミー",
-      goldgym:   "ゴールドジム土浦ジョイフル",
+      goldsgym:  "ゴールドジム土浦ジョイフル",
       kcj:       "KCJテニスアカデミー",
-      sns:       "公式SNS・近隣クラブ会員様"
     };
 
-    const STORAGE_KEY = "meikei_open_2027_club_coupon_v1";
+    // 旧URL表記互換用エイリアス
+    const CLUB_ALIASES = {
+      goldgym: "goldsgym",
+      sns: "default",
+    };
 
-    // =========================================================
-    // 初期化・パラメータ読み込み
-    // =========================================================
-    const params = new URLSearchParams(window.location.search);
-    const rawClubKey = (params.get("club") || "sns").toLowerCase();
-    const currentClubId = CLUBS[rawClubKey] ? rawClubKey : "sns";
+    // =========================================================================
+    // 状態変数・DOM参照
+    // =========================================================================
+    const urlParams = new URLSearchParams(window.location.search);
+    const rawClubParam = (urlParams.get("club") || "").trim().toLowerCase();
+    const resolvedClubKey = CLUB_ALIASES[rawClubParam] || rawClubParam;
+    const currentClubId = CLUBS[resolvedClubKey] ? resolvedClubKey : "default";
     const currentClubName = CLUBS[currentClubId];
 
-    const ticketCard = document.getElementById("ticketCard");
-    const clubNameDisplay = document.getElementById("clubNameDisplay");
-    const liveClockEl = document.getElementById("liveClock");
-    const usedMetaText = document.getElementById("usedMetaText");
+    let selectedGroupSize = "3人";
+    let toastTimer = null;
 
-    const confirmModal = document.getElementById("confirmModal");
-    const staffCheck = document.getElementById("staffCheck");
-    const executeRedeemBtn = document.getElementById("executeRedeemBtn");
-    const adminModal = document.getElementById("adminModal");
+    // DOM Elements
+    const elTestModeBanner = document.getElementById("testModeBanner");
+    const elClubBanner = document.getElementById("clubBanner");
+    const elClubNameDisplay = document.getElementById("clubNameDisplay");
+    const elLiveClockBox = document.getElementById("liveClockBox");
+    const elLiveClock = document.getElementById("liveClock");
+    const elDateLockedBox = document.getElementById("dateLockedBox");
+    const elSliderControlsBox = document.getElementById("sliderControlsBox");
+    const elUsedStateBox = document.getElementById("usedStateBox");
 
-    let selectedGroupSize = "3";
+    const elUsedClubName = document.getElementById("usedClubName");
+    const elUsedGroupSize = document.getElementById("usedGroupSize");
+    const elUsedTimestamp = document.getElementById("usedTimestamp");
+    const elUsedReceiptId = document.getElementById("usedReceiptId");
 
-    clubNameDisplay.textContent = currentClubName + " 会員様";
+    // Confirm Modal
+    const elConfirmModal = document.getElementById("confirmModal");
+    const elModalClubName = document.getElementById("modalClubName");
+    const elModalNowTime = document.getElementById("modalNowTime");
+    const elStaffCheckbox = document.getElementById("staffConfirmCheckbox");
+    const elExecuteRedeemBtn = document.getElementById("executeRedeemBtn");
 
-    // 日時フォーマット
+    // PIN & Admin Modal
+    const elPinModal = document.getElementById("pinModal");
+    const elPinInput = document.getElementById("pinInput");
+    const elPinErrorMsg = document.getElementById("pinErrorMsg");
+    const elAdminModal = document.getElementById("adminModal");
+    const elTestModeToggle = document.getElementById("testModeToggle");
+    const elTestModeKnob = document.getElementById("testModeKnob");
+    const elAdminLocalLog = document.getElementById("adminLocalLog");
+    const elResetInitialWrap = document.getElementById("resetInitialWrap");
+    const elResetConfirmWrap = document.getElementById("resetConfirmWrap");
+
+    // QR Controls
+    const elClubSelector = document.getElementById("clubSelector");
+    const elSelectedClubUrl = document.getElementById("selectedClubUrl");
+    const elQrPreviewCaption = document.getElementById("qrPreviewCaption");
+    const elQrRenderArea = document.getElementById("qrRenderArea");
+    const elQrFallbackNote = document.getElementById("qrFallbackNote");
+
+    // =========================================================================
+    // ユーティリティ関数
+    // =========================================================================
+
+    /** クラブ名に「会員様」を重複なく整形 */
+    function formatClubMemberLabel(clubName) {
+      const cleaned = String(clubName || CLUBS.default).replace(/\s*会員様\s*$/g, "").trim();
+      return cleaned + " 会員様";
+    }
+
+    /** YYYY/MM/DD HH:MM:SS フォーマット */
     function formatDateTime(date) {
       const pad = (n) => String(n).padStart(2, "0");
       return (
@@ -837,223 +654,590 @@
       );
     }
 
-    // リアルタイム時計（スクショ防止）
-    function updateClock() {
+    /** 現在日（ローカル時刻）が開催日かどうか判定 */
+    function isEventDateActive() {
       const now = new Date();
-      liveClockEl.textContent = formatDateTime(now);
-      const modalTime = document.getElementById("modalNowTime");
-      if (modalTime) modalTime.textContent = formatDateTime(now);
+      const pad = (n) => String(n).padStart(2, "0");
+      const todayKey = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+      return CONFIG.ACTIVE_DATES.includes(todayKey);
     }
-    updateClock();
-    setInterval(updateClock, 1000);
 
-    // トースト通知
-    function showToast(msg) {
+    /** テストモード状態を取得・保存 */
+    function isTestModeEnabled() {
+      try {
+        return localStorage.getItem(CONFIG.STORAGE_KEY_TEST_MODE) === "1";
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function setTestModeEnabled(enabled) {
+      try {
+        localStorage.setItem(CONFIG.STORAGE_KEY_TEST_MODE, enabled ? "1" : "0");
+      } catch (e) {
+        console.warn("localStorage unavailable", e);
+      }
+    }
+
+    /** 利用済みレコードを取得 */
+    function getSavedRedemption() {
+      try {
+        const raw = localStorage.getItem(CONFIG.STORAGE_KEY_COUPON);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return parsed && parsed.used ? parsed : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    /** トースト表示 */
+    function showToast(message) {
       const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2400);
+      toast.textContent = message;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2400);
     }
 
-    // 使用済み状態の読み込み＆画面反映
-    function loadUsedState() {
+    /** クリップボードコピー（iFrame互換フォールバック付き） */
+    function copyTextToClipboard(text) {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (!saved) {
-          ticketCard.classList.remove("is-used");
-          return;
-        }
-        const record = JSON.parse(saved);
-        if (record && record.used) {
-          ticketCard.classList.add("is-used");
-          clubNameDisplay.textContent = record.clubName + " 会員様";
-          usedMetaText.innerHTML =
-            "<strong>利用日時：</strong>" + record.usedAt + "<br>" +
-            "<strong>経由クラブ：</strong>" + record.clubName + "<br>" +
-            "<strong>確認人数：</strong>" + record.groupSize + "名グループ<br>" +
-            "<strong>受付番号：</strong>" + record.ticketNo;
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast("URLをコピーしました"),
+            () => fallbackCopyText(text)
+          );
+        } else {
+          fallbackCopyText(text);
         }
       } catch (e) {
-        console.error(e);
+        fallbackCopyText(text);
       }
     }
-    loadUsedState();
 
-    // =========================================================
-    // スタッフ確認＆使用済み確定処理
-    // =========================================================
-    document.getElementById("openConfirmBtn").addEventListener("click", () => {
-      document.getElementById("modalClubName").textContent = currentClubName;
-      staffCheck.checked = false;
-      executeRedeemBtn.disabled = true;
-      confirmModal.classList.add("open");
-    });
-
-    function closeConfirmModal() {
-      confirmModal.classList.remove("open");
-    }
-    document.getElementById("closeConfirmBtn").addEventListener("click", closeConfirmModal);
-    document.getElementById("cancelConfirmBtn").addEventListener("click", closeConfirmModal);
-
-    // 人数選択ボタン
-    document.querySelectorAll(".size-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".size-btn").forEach((b) => b.classList.remove("selected"));
-        btn.classList.add("selected");
-        selectedGroupSize = btn.dataset.size;
-      });
-    });
-
-    staffCheck.addEventListener("change", () => {
-      executeRedeemBtn.disabled = !staffCheck.checked;
-    });
-
-    executeRedeemBtn.addEventListener("click", async () => {
-      const nowStr = formatDateTime(new Date());
-      const randomNum = Math.floor(1000 + Math.random() * 9000);
-      const ticketNo = currentClubId.toUpperCase() + "-" + randomNum;
-
-      const record = {
-        used: true,
-        usedAt: nowStr,
-        clubId: currentClubId,
-        clubName: currentClubName,
-        groupSize: selectedGroupSize,
-        ticketNo: ticketNo
-      };
-
-      // 1. 端末に保存して再使用をロック
+    function fallbackCopyText(text) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("URLをコピーしました");
       } catch (e) {
-        alert("ブラウザのシークレットモード等では保存できない場合があります。");
+        showToast("コピーに失敗しました。URLを手動で選択してください");
       }
-
-      // 2. スプレッドシート連携URLが設定されていれば送信
-      if (GAS_WEBHOOK_URL) {
-        try {
-          fetch(GAS_WEBHOOK_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(record)
-          });
-        } catch (err) {
-          console.warn("GAS送信エラー:", err);
-        }
-      }
-
-      closeConfirmModal();
-      loadUsedState();
-      showToast("使用済みにしました（" + ticketNo + "）");
-    });
-
-    // =========================================================
-    // 運営管理パネル（10クラブ別URL＆QRコード生成・リセット）
-    // =========================================================
-    function openAdminPanel() {
-      renderClubUrlList();
-      adminModal.classList.add("open");
     }
 
-    document.getElementById("openAdminBtn").addEventListener("click", () => {
-      const inputPin = prompt("運営スタッフ用パスコードを入力してください（初期値：2027）");
-      if (inputPin === ADMIN_PIN) {
-        openAdminPanel();
-      } else if (inputPin !== null) {
-        showToast("パスコードが違います");
-      }
-    });
-
-    document.getElementById("closeAdminBtn").addEventListener("click", () => {
-      adminModal.classList.remove("open");
-    });
-
-    // URLに ?admin=1 が付いていれば自動で管理画面を開く
-    if (params.get("admin") === "1") {
-      openAdminPanel();
-    }
-
-    // 端末の使用済み解除（テスト用）
-    document.getElementById("resetDeviceBtn").addEventListener("click", () => {
-      if (confirm("この端末の使用済み状態をリセットして未使用に戻しますか？")) {
-        localStorage.removeItem(STORAGE_KEY);
-        loadUsedState();
-        adminModal.classList.remove("open");
-        showToast("未使用状態にリセットしました");
-      }
-    });
-
-    // ベースURL（現在の公開URLからクエリを除いたもの）
+    /** ベース公開URLを取得 */
     function getBaseUrl() {
       return window.location.origin + window.location.pathname;
     }
 
-    let currentQrClubId = "";
-
-    function renderClubUrlList() {
-      const listEl = document.getElementById("clubUrlList");
-      listEl.innerHTML = "";
+    /** クラブ別URL生成 */
+    function buildClubUrl(clubId) {
       const base = getBaseUrl();
-
-      Object.entries(CLUBS).forEach(([id, name]) => {
-        const fullUrl = base + "?club=" + id;
-        const item = document.createElement("div");
-        item.className = "club-url-item";
-        item.innerHTML =
-          '<div class="club-url-name">' + name + '</div>' +
-          '<div class="club-url-text">' + fullUrl + '</div>' +
-          '<div class="club-url-btns">' +
-            '<button type="button" class="btn-mini btn-copy" data-url="' + fullUrl + '"><i class="fa-regular fa-copy"></i> URLコピー</button>' +
-            '<button type="button" class="btn-mini btn-qr" data-id="' + id + '" data-name="' + name + '" data-url="' + fullUrl + '"><i class="fa-solid fa-qrcode"></i> QR作成</button>' +
-          '</div>';
-        listEl.appendChild(item);
-      });
-
-      listEl.querySelectorAll(".btn-copy").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          navigator.clipboard.writeText(btn.dataset.url).then(() => {
-            showToast("URLをコピーしました");
-          });
-        });
-      });
-
-      listEl.querySelectorAll(".btn-qr").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          generateClubQr(btn.dataset.id, btn.dataset.name, btn.dataset.url);
-        });
-      });
+      if (clubId === "default") return base;
+      return base + "?club=" + encodeURIComponent(clubId);
     }
 
-    function generateClubQr(id, name, url) {
-      currentQrClubId = id;
-      const box = document.getElementById("qrPreviewBox");
-      const wrap = document.getElementById("qrCanvasWrap");
-      document.getElementById("qrTargetName").textContent = name + " 専用QR";
-      wrap.innerHTML = "";
-      new QRCode(wrap, {
-        text: url,
-        width: 200,
-        height: 200,
-        colorDark: "#0f2a24",
-        colorLight: "#ffffff",
-        correctLevel: QRCode.CorrectLevel.M
-      });
-      box.classList.add("visible");
-      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
+    // =========================================================================
+    // 画面状態レンダリング
+    // =========================================================================
+    function renderAppState() {
+      const testMode = isTestModeEnabled();
+      const record = getSavedRedemption();
+      const eventActive = isEventDateActive();
 
-    document.getElementById("downloadQrBtn").addEventListener("click", () => {
-      const canvas = document.querySelector("#qrCanvasWrap canvas");
-      if (!canvas) {
-        showToast("先にQRを作成してください");
-        return;
+      // リンク設定
+      document.getElementById("venueMapLink").href = CONFIG.VENUE_MAP_URL;
+      document.getElementById("instagramLink").href = CONFIG.INSTAGRAM_URL;
+
+      // テストモード表示
+      elTestModeBanner.classList.toggle("hidden", !testMode);
+      updateTestModeSwitchUI(testMode);
+
+      // すべてのアクションボックスを一旦非表示
+      elDateLockedBox.classList.add("hidden");
+      elSliderControlsBox.classList.add("hidden");
+      elUsedStateBox.classList.add("hidden");
+
+      if (record) {
+        // 使用済み状態
+        elClubBanner.classList.remove("bg-court-mid");
+        elClubBanner.classList.add("bg-gray-600");
+        elClubNameDisplay.textContent = formatClubMemberLabel(record.clubName);
+        elLiveClockBox.classList.add("hidden");
+        elUsedStateBox.classList.remove("hidden");
+
+        elUsedClubName.textContent = record.clubName;
+        elUsedGroupSize.textContent = record.groupSize;
+        elUsedTimestamp.textContent = record.usedAt;
+        elUsedReceiptId.textContent = record.receiptId;
+      } else {
+        // 未使用状態
+        elClubBanner.classList.remove("bg-gray-600");
+        elClubBanner.classList.add("bg-court-mid");
+        elClubNameDisplay.textContent = formatClubMemberLabel(currentClubName);
+        elLiveClockBox.classList.remove("hidden");
+
+        if (eventActive || testMode) {
+          elSliderControlsBox.classList.remove("hidden");
+          resetSliderPosition(false);
+        } else {
+          elDateLockedBox.classList.remove("hidden");
+        }
       }
-      const link = document.createElement("a");
-      link.download = "meikei2027_qr_" + currentQrClubId + ".png";
-      link.href = canvas.toDataURL("image/png");
-      link.click();
+
+      renderAdminLocalLog(record);
+    }
+
+    function updateTestModeSwitchUI(enabled) {
+      elTestModeToggle.setAttribute("aria-checked", enabled ? "true" : "false");
+      if (enabled) {
+        elTestModeToggle.classList.remove("bg-gray-300");
+        elTestModeToggle.classList.add("bg-amber-500");
+        elTestModeKnob.classList.remove("translate-x-0");
+        elTestModeKnob.classList.add("translate-x-5");
+      } else {
+        elTestModeToggle.classList.remove("bg-amber-500");
+        elTestModeToggle.classList.add("bg-gray-300");
+        elTestModeKnob.classList.remove("translate-x-5");
+        elTestModeKnob.classList.add("translate-x-0");
+      }
+    }
+
+    function renderAdminLocalLog(record) {
+      if (!record) {
+        elAdminLocalLog.innerHTML =
+          '<div>状態：<strong class="text-emerald-700">未使用</strong></div>' +
+          '<div>表示中クラブ：' + currentClubName + ' (' + currentClubId + ')</div>';
+      } else {
+        elAdminLocalLog.innerHTML =
+          '<div>状態：<strong class="text-red-600">使用済み</strong></div>' +
+          '<div>受付番号：' + record.receiptId + '</div>' +
+          '<div>クラブ：' + record.clubName + '（' + record.groupSize + '）</div>' +
+          '<div>日時：' + record.usedAt + '</div>';
+      }
+    }
+
+    // リアルタイム時計（1秒ごと更新）
+    function tickClock() {
+      const formatted = formatDateTime(new Date());
+      elLiveClock.textContent = formatted;
+      if (elModalNowTime) {
+        elModalNowTime.textContent = formatted;
+      }
+    }
+
+    // =========================================================================
+    // スライド・トゥ・リディーム（誤タップ防止スライダー）
+    // =========================================================================
+    const slideTrack = document.getElementById("slideTrack");
+    const slideThumb = document.getElementById("slideThumb");
+    const slideFill = document.getElementById("slideFill");
+    const slideLabel = document.getElementById("slideLabel");
+
+    let isDragging = false;
+    let dragStartX = 0;
+    let currentOffsetX = 0;
+    let maxSlideX = 0;
+
+    function getMaxSlideDistance() {
+      const padding = 12; // left-1.5 (6px) + right-1.5 (6px)
+      return Math.max(0, slideTrack.clientWidth - slideThumb.offsetWidth - padding);
+    }
+
+    function applySliderPosition(x, animate) {
+      const clamped = Math.max(0, Math.min(x, maxSlideX));
+      currentOffsetX = clamped;
+      const transition = animate ? "transform 0.22s ease, width 0.22s ease, opacity 0.2s ease" : "none";
+      slideThumb.style.transition = transition;
+      slideFill.style.transition = transition;
+
+      slideThumb.style.transform = "translateX(" + clamped + "px)";
+      const fillWidth = clamped > 0 ? clamped + slideThumb.offsetWidth + 6 : 0;
+      slideFill.style.width = fillWidth + "px";
+
+      const ratio = maxSlideX > 0 ? clamped / maxSlideX : 0;
+      slideTrack.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
+      slideLabel.style.opacity = String(Math.max(0.15, 1 - ratio * 1.1));
+    }
+
+    function resetSliderPosition(animate = true) {
+      maxSlideX = getMaxSlideDistance();
+      applySliderPosition(0, animate);
+    }
+
+    function startSlide(clientX) {
+      if (elSliderControlsBox.classList.contains("hidden")) return;
+      isDragging = true;
+      maxSlideX = getMaxSlideDistance();
+      dragStartX = clientX - currentOffsetX;
+    }
+
+    function moveSlide(clientX) {
+      if (!isDragging) return;
+      const nextX = clientX - dragStartX;
+      applySliderPosition(nextX, false);
+    }
+
+    function endSlide() {
+      if (!isDragging) return;
+      isDragging = false;
+      const ratio = maxSlideX > 0 ? currentOffsetX / maxSlideX : 0;
+
+      // 85%以上右へスライドしたらスタッフ確認モーダルを開く
+      if (ratio >= 0.85) {
+        applySliderPosition(maxSlideX, true);
+        setTimeout(() => {
+          openStaffConfirmModal();
+        }, 120);
+      } else {
+        resetSliderPosition(true);
+      }
+    }
+
+    // マウスイベント
+    slideThumb.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      startSlide(e.clientX);
     });
+    window.addEventListener("mousemove", (e) => moveSlide(e.clientX));
+    window.addEventListener("mouseup", endSlide);
+
+    // タッチイベント（スマホ対応）
+    slideThumb.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length === 1) {
+          startSlide(e.touches[0].clientX);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener(
+      "touchmove",
+      (e) => {
+        if (!isDragging) return;
+        e.preventDefault();
+        moveSlide(e.touches[0].clientX);
+      },
+      { passive: false }
+    );
+    window.addEventListener("touchend", endSlide);
+    window.addEventListener("touchcancel", endSlide);
+    window.addEventListener("resize", () => {
+      if (!isDragging) resetSliderPosition(false);
+    });
+
+    // =========================================================================
+    // スタッフ確認モーダル＆使用済み確定処理
+    // =========================================================================
+    function openStaffConfirmModal() {
+      elModalClubName.textContent = currentClubName;
+      elModalNowTime.textContent = formatDateTime(new Date());
+      elStaffCheckbox.checked = false;
+      elExecuteRedeemBtn.disabled = true;
+      elConfirmModal.classList.remove("hidden");
+      elConfirmModal.classList.add("flex");
+    }
+
+    function closeStaffConfirmModal(shouldResetSlider = true) {
+      elConfirmModal.classList.add("hidden");
+      elConfirmModal.classList.remove("flex");
+      if (shouldResetSlider) {
+        resetSliderPosition(true);
+      }
+    }
+
+    document.getElementById("closeConfirmBtn").addEventListener("click", () => closeStaffConfirmModal(true));
+    document.getElementById("cancelConfirmBtn").addEventListener("click", () => closeStaffConfirmModal(true));
+
+    // 人数選択ボタン
+    document.querySelectorAll(".size-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedGroupSize = btn.dataset.size;
+        document.querySelectorAll(".size-opt").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("border-court-dark", active);
+          b.classList.toggle("bg-court-soft", active);
+          b.classList.toggle("text-court-dark", active);
+          b.classList.toggle("font-black", active);
+          b.classList.toggle("border-gray-200", !active);
+          b.classList.toggle("bg-white", !active);
+          b.classList.toggle("text-gray-700", !active);
+          b.classList.toggle("font-bold", !active);
+        });
+      });
+    });
+
+    elStaffCheckbox.addEventListener("change", () => {
+      elExecuteRedeemBtn.disabled = !elStaffCheckbox.checked;
+    });
+
+    elExecuteRedeemBtn.addEventListener("click", () => {
+      const nowStr = formatDateTime(new Date());
+      const rand4 = String(Math.floor(1000 + Math.random() * 9000));
+      const receiptId = "MK27-" + rand4;
+
+      const record = {
+        used: true,
+        usedAt: nowStr,
+        receiptId: receiptId,
+        clubId: currentClubId,
+        clubName: currentClubName,
+        groupSize: selectedGroupSize,
+      };
+
+      // 1. ローカル保存（端末ロック）
+      try {
+        localStorage.setItem(CONFIG.STORAGE_KEY_COUPON, JSON.stringify(record));
+      } catch (e) {
+        showToast("端末への保存に失敗しました（シークレットモード等）");
+      }
+
+      // 2. Google Apps Script へ非同期ログ送信（URL設定時のみ・オフラインでもブロックしない）
+      if (CONFIG.GAS_WEBHOOK_URL && CONFIG.GAS_WEBHOOK_URL.trim() !== "") {
+        try {
+          fetch(CONFIG.GAS_WEBHOOK_URL.trim(), {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(record),
+          }).catch((err) => console.warn("Webhook送信失敗:", err));
+        } catch (err) {
+          console.warn("Webhook送信エラー:", err);
+        }
+      }
+
+      closeStaffConfirmModal(false);
+      renderAppState();
+      showToast("使用済みに確定しました（" + receiptId + "）");
+    });
+
+    // =========================================================================
+    // 運営スタッフ認証＆管理パネル
+    // =========================================================================
+    function openPinModal() {
+      elPinInput.value = "";
+      elPinErrorMsg.classList.add("hidden");
+      elPinModal.classList.remove("hidden");
+      elPinModal.classList.add("flex");
+      setTimeout(() => elPinInput.focus(), 100);
+    }
+
+    function closePinModal() {
+      elPinModal.classList.add("hidden");
+      elPinModal.classList.remove("flex");
+    }
+
+    function openAdminModal() {
+      elResetInitialWrap.classList.remove("hidden");
+      elResetConfirmWrap.classList.add("hidden");
+      renderAdminLocalLog(getSavedRedemption());
+      renderQrForClub(elClubSelector.value || currentClubId);
+      elAdminModal.classList.remove("hidden");
+      elAdminModal.classList.add("flex");
+    }
+
+    function closeAdminModal() {
+      elAdminModal.classList.add("hidden");
+      elAdminModal.classList.remove("flex");
+    }
+
+    document.getElementById("openAdminBtn").addEventListener("click", openPinModal);
+    document.getElementById("closePinBtn").addEventListener("click", closePinModal);
+    document.getElementById("closeAdminBtn").addEventListener("click", closeAdminModal);
+
+    document.getElementById("pinForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (elPinInput.value.trim() === CONFIG.ADMIN_PIN) {
+        closePinModal();
+        openAdminModal();
+      } else {
+        elPinErrorMsg.classList.remove("hidden");
+        elPinInput.select();
+      }
+    });
+
+    // テストモードトグル切替
+    elTestModeToggle.addEventListener("click", () => {
+      const nextState = !isTestModeEnabled();
+      setTestModeEnabled(nextState);
+      renderAppState();
+      showToast(nextState ? "テストモードをONにしました" : "テストモードをOFFにしました");
+    });
+
+    // 2段階リセット操作（confirm()不使用）
+    document.getElementById("askResetBtn").addEventListener("click", () => {
+      elResetInitialWrap.classList.add("hidden");
+      elResetConfirmWrap.classList.remove("hidden");
+    });
+
+    document.getElementById("cancelResetBtn").addEventListener("click", () => {
+      elResetConfirmWrap.classList.add("hidden");
+      elResetInitialWrap.classList.remove("hidden");
+    });
+
+    document.getElementById("confirmResetBtn").addEventListener("click", () => {
+      try {
+        localStorage.removeItem(CONFIG.STORAGE_KEY_COUPON);
+      } catch (e) {
+        console.warn(e);
+      }
+      elResetConfirmWrap.classList.add("hidden");
+      elResetInitialWrap.classList.remove("hidden");
+      renderAppState();
+      showToast("この端末の使用済み状態をリセットしました");
+    });
+
+    // =========================================================================
+    // クラブ別QRコード生成＆余白・クラブ名入りPNG書き出し
+    // =========================================================================
+    function initClubSelector() {
+      elClubSelector.innerHTML = "";
+      Object.entries(CLUBS).forEach(([id, name]) => {
+        const opt = document.createElement("option");
+        opt.value = id;
+        opt.textContent = (id === "default" ? "【標準】" : "") + name;
+        elClubSelector.appendChild(opt);
+      });
+      elClubSelector.value = currentClubId;
+    }
+
+    function renderQrForClub(clubId) {
+      const clubName = CLUBS[clubId] || CLUBS.default;
+      const targetUrl = buildClubUrl(clubId);
+
+      elSelectedClubUrl.textContent = targetUrl;
+      elQrPreviewCaption.textContent = clubName + " 専用QR";
+      elQrRenderArea.innerHTML = "";
+      elQrFallbackNote.classList.add("hidden");
+
+      try {
+        if (typeof QRCode === "undefined") {
+          throw new Error("QRCode library not loaded");
+        }
+        new QRCode(elQrRenderArea, {
+          text: targetUrl,
+          width: 180,
+          height: 180,
+          colorDark: "#0b3d2c",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M,
+        });
+      } catch (err) {
+        console.error("QR生成エラー:", err);
+        elQrFallbackNote.classList.remove("hidden");
+      }
+    }
+
+    elClubSelector.addEventListener("change", () => {
+      renderQrForClub(elClubSelector.value);
+    });
+
+    document.getElementById("copySelectedUrlBtn").addEventListener("click", () => {
+      const url = buildClubUrl(elClubSelector.value);
+      copyTextToClipboard(url);
+    });
+
+    /**
+     * ポスター貼り付け用：白余白＋大会名＋クラブ名キャプション付きの
+     * 高解像度PNG画像をオフスクリーンCanvasで合成してダウンロード
+     */
+    document.getElementById("downloadQrPngBtn").addEventListener("click", () => {
+      const clubId = elClubSelector.value;
+      const clubName = CLUBS[clubId] || CLUBS.default;
+
+      // QRCodeJSが生成したcanvasまたはimgを取得
+      const qrCanvas = elQrRenderArea.querySelector("canvas");
+      const qrImg = elQrRenderArea.querySelector("img");
+
+      const drawAndDownload = (sourceEl) => {
+        try {
+          const width = 640;
+          const height = 780;
+          const out = document.createElement("canvas");
+          out.width = width;
+          out.height = height;
+          const ctx = out.getContext("2d");
+
+          // 白背景＋外枠
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, width, height);
+
+          ctx.strokeStyle = "#e5e7eb";
+          ctx.lineWidth = 4;
+          ctx.strokeRect(20, 20, width - 40, height - 40);
+
+          // 上部タイトル
+          ctx.fillStyle = "#0b3d2c";
+          ctx.font = "900 26px 'Noto Sans JP', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("MEIKEI OPEN 2027", width / 2, 76);
+
+          ctx.fillStyle = "#e65c00";
+          ctx.font = "700 20px 'Noto Sans JP', sans-serif";
+          ctx.fillText("3人以上のご来場で抽選1回無料", width / 2, 112);
+
+          // QRコード描画（中央）
+          const qrSize = 420;
+          const qrX = (width - qrSize) / 2;
+          const qrY = 148;
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(sourceEl, qrX, qrY, qrSize, qrSize);
+
+          // 下部クラブ名キャプション（長い場合は自動2行折り返し）
+          ctx.fillStyle = "#111827";
+          ctx.font = "900 28px 'Noto Sans JP', sans-serif";
+          const maxLineWidth = width - 80;
+          if (ctx.measureText(clubName).width <= maxLineWidth) {
+            ctx.fillText(clubName, width / 2, 642);
+          } else {
+            const mid = Math.ceil(clubName.length / 2);
+            ctx.fillText(clubName.slice(0, mid), width / 2, 626);
+            ctx.fillText(clubName.slice(mid), width / 2, 664);
+          }
+
+          ctx.fillStyle = "#4b5563";
+          ctx.font = "700 18px 'Noto Sans JP', sans-serif";
+          ctx.fillText("2027年3月27日(土)・28日(日) 筑波大学会場", width / 2, 718);
+
+          const link = document.createElement("a");
+          link.download = "meikei2027_qr_" + clubId + ".png";
+          link.href = out.toDataURL("image/png");
+          link.click();
+          showToast("クラブ名入りQR画像を保存しました");
+        } catch (err) {
+          console.error(err);
+          showToast("QR画像の保存に失敗しました");
+        }
+      };
+
+      if (qrCanvas) {
+        drawAndDownload(qrCanvas);
+      } else if (qrImg && qrImg.complete) {
+        drawAndDownload(qrImg);
+      } else {
+        showToast("QRコードがまだ生成されていません");
+      }
+    });
+
+    // =========================================================================
+    // 初期化実行
+    // =========================================================================
+    initClubSelector();
+    tickClock();
+    setInterval(tickClock, 1000);
+    renderAppState();
   </script>
 </body>
 </html>
